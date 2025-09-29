@@ -1,4 +1,4 @@
-part of profile_page;
+part of 'profile_page.dart';
 
 // ===== Countdown ring painter
 class _CountdownRingPainter extends CustomPainter {

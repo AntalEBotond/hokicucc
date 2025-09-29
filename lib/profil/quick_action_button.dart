@@ -1,4 +1,4 @@
-part of profile_page;
+part of 'profile_page.dart';
 
 // ===== Quick action gomb
 class _QuickActionButton extends StatelessWidget {

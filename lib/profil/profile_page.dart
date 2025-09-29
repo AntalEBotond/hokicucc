@@ -18,7 +18,7 @@ import '../utils/ui_utils.dart';
 import 'frame_preview_strip.dart';
 import 'framed_avatar.dart';
 import 'models/profile_models.dart';
-import 'note_editor.dart' show showEmojiPickerSheet;
+import 'note_editor.dart' show NoteEditResult, showEmojiPickerSheet;
 import 'note_editor_page.dart';
 import 'note_overlay.dart';
 import 'services/profile_repository.dart';
@@ -27,6 +27,8 @@ part 'completion_card.dart';
 part 'halo_painter.dart';
 part 'countdown_ring_painter.dart';
 part 'quick_action_button.dart';
+part 'frame_picker_sheet.dart';
+part 'avatar_viewer.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -586,7 +588,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
   }
 
   Future<void> _editStatusNote() async {
-    final result = await Navigator.of(context).push<NoteEditorResult>(
+    final result = await Navigator.of(context).push<NoteEditResult>(
       MaterialPageRoute(
         fullscreenDialog: true,
         builder: (_) => NoteEditorPage(
@@ -617,7 +619,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
           expiresAt: exp,
           textColor: result.textColor,
           backgroundColor: result.bgColor,
-          emoji: result.emoji ?? _data.status.emoji,
+          emoji: _data.status.emoji,
         ),
       );
     });

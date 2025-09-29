@@ -1,4 +1,4 @@
-part of profile_page;
+part of 'profile_page.dart';
 
 // ===== Completion kártya
 class _CompletionCard extends StatelessWidget {

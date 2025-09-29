@@ -1,4 +1,4 @@
-part of profile_page;
+part of 'profile_page.dart';
 
 // ===== Halo festő (strength támogatással)
 class _HaloPainter extends CustomPainter {
